@@ -74,10 +74,11 @@ test('tabela com UTM, precisão, casa sem GPS e casa além do total', () => {
     '86204VRI10': { semGps: true },
     '86204VRI11': { lat: -25.2890656, lon: -48.179784, utmE: 783991.06, utmN: 7200056.47, accuracy: 3 }
   });
-  assert.strictEqual(rows.length, 11);                      // 10 moradias + VRI11 que veio de campo
+  assert.strictEqual(rows.length, 11);                      // 11 moradias reais de campo
   assert.strictEqual(rows[0].utmE, '783568,06');
   assert.strictEqual(rows[0].precisao, 3);
   assert.strictEqual(rows[9].semGps, true);
-  assert.strictEqual(rows[10].extra, true);
+  assert.strictEqual(rows[10].extra, false);
+  assert.strictEqual(coordinateRows('vila-rita', { '86204VRI12': { lat: -25.29, lon: -48.18 } })[11].extra, true);   // número acima do total
   assert.strictEqual(rows[10].utmN, '7200056,47');
 });

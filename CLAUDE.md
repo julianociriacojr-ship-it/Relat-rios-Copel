@@ -76,18 +76,20 @@ Guardar o círculo como anotação (coordenadas relativas) e também renderizar 
 | Município | Localidade | Moradias | Prefixo do código |
 |---|---|---|---|
 | Paranaguá | Ilha do Mel, Ponta Oeste | 24 | POE |
-| Paranaguá | Ilha da Cotinga, Aldeia Pindoty | 17 | COT (relatório COT01) |
+| Paranaguá | Ilha da Cotinga, Aldeia Pindoty | 16 | COT (relatório COT01) |
 | Paranaguá | Ilha da Cotinga, Aldeia Tekuaty | 11 | TEK |
-| Guaraqueçaba | Barra do Ararapira | 40 | BDA |
-| Guaraqueçaba | Ararapira | 16 | ARA |
-| Guaraqueçaba | Vila Fátima | 18 | VFA |
+| Guaraqueçaba | Barra do Ararapira | 39 | BDA |
+| Guaraqueçaba | Ararapira | 15 | ARA |
+| Guaraqueçaba | Vila Fátima | 17 | VFA |
 | Guaraqueçaba | Abacateiro | 6 | ABA |
-| Guaraqueçaba | Vila Rita | 10 | VRI |
-| Guaraqueçaba | Sibuí | 28 | SIB |
-| Guaraqueçaba | Canudal | 13 | CAN |
-| Guaraqueçaba | Barbados | 27 | BDS |
+| Guaraqueçaba | Vila Rita | 11 | VRI |
+| Guaraqueçaba | Sibuí | 27 | SIB |
+| Guaraqueçaba | Canudal | 14 | CAN |
+| Guaraqueçaba | Barbados | 26 | BDS |
 | Guaraqueçaba | Saco do Morro | 8 | SDM |
-| | **Total** | **218** | |
+| | **Total** | **214** | |
+
+- Quantidades reais de campo (Juliano, 07/12/2026). Previsto antes: 218 (Pindoty 17, Barra do Ararapira 40, Ararapira 16, Vila Fátima 18, Vila Rita 10, Sibuí 28, Canudal 13, Barbados 27). Tekuaty segue com 11 previstas.
 
 - Código da residência (relatório, estaca, nomes de arquivo) = prefixo + número (ex.: `POE01`). Decisão do Juliano em 19/10/2026.
 - Registro da residência no memorial descritivo (Tabela 1) = `86204` + prefixo + número (ex.: `86204POE01`), como no modelo. O `86204` é constante de configuração (`projectCode`).
