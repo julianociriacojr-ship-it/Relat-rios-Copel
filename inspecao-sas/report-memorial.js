@@ -186,6 +186,9 @@
         : `Coordenadas registradas em campo para ${comGps.length} de ${rows.length} residências`)
         + (prec.length ? `, com precisão indicada pelo GPS entre ${Math.min(...prec)} e ${Math.max(...prec)} m` : '') + '.'
         + (rows.some(r => r.semGps) ? ' [SEM GPS]: residência visitada sem leitura de coordenadas.' : '')
+        // Casa encontrada em campo além do previsto (número acima do total da comunidade)
+        + (rows.some(r => r.extra) ? (() => { const ex = rows.filter(r => r.extra).map(r => r.code), prev = rows.length - ex.length;
+            return ` Das ${prev} residências previstas, foram localizadas ${prev + ex.length} in loco: ${ex.join(', ')}, identificada${ex.length > 1 ? 's' : ''} em campo, também ${ex.length > 1 ? 'foram contempladas' : 'foi contemplada'} com o sistema.`; })() : '')
         + (rows.some(r => !r.lat && !r.semGps && !r.naoLocalizada) ? ' [PENDENTE]: residência ainda sem coordenadas.' : '');
       const nota = (text) => P([new TextRun({ text: t(text), italics: true, size: S })], { before: 60, after: 0, align: AlignmentType.CENTER });
       return [
