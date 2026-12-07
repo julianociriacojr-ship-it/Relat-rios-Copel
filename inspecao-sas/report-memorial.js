@@ -66,7 +66,7 @@
         code, lat: ok ? fmtCoord(p.lat) : null, lon: ok ? fmtCoord(p.lon) : null,
         utmE: utm ? fmtM(utm.e) : null, utmN: utm ? fmtM(utm.n) : null,
         precisao: ok && typeof p.accuracy === 'number' ? p.accuracy : null,
-        semGps: !!(p && p.semGps), extra: n > c.moradias
+        semGps: !!(p && p.semGps), naoLocalizada: !!(p && p.naoLocalizada), extra: n > c.moradias
       });
     }
     return rows;
@@ -160,6 +160,13 @@
         ...(comPrecisao ? [cell('Precisão GPS (m)', w[5], { bold: true, size: S, fill: 'F2F2F2' })] : [])
       ] });
       const body = rows.map(r => {
+        // Casa prevista que não existia em campo: uma faixa só, explicando.
+        if (r.naoLocalizada) return new TableRow({ cantSplit: true, children: [
+          cell(r.code, w[0], { size: S }),
+          new TableCell({ columnSpan: w.length - 1, width: { size: w.slice(1).reduce((a, b) => a + b, 0), type: WidthType.DXA }, borders: gridBorders,
+            verticalAlign: VerticalAlign.CENTER, margins: { left: 80, right: 80 },
+            children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Residência não localizada em campo', italics: true, size: S })] })] })
+        ] });
         const vazio = r.semGps ? '[SEM GPS]' : '[PENDENTE]';
         return new TableRow({ cantSplit: true, children: [
           cell(r.code, w[0], { size: S }),
@@ -172,10 +179,14 @@
       });
       const comGps = rows.filter(r => r.lat);
       const prec = comGps.map(r => r.precisao).filter(x => x != null);
-      const resumo = `Coordenadas registradas em campo para ${comGps.length} de ${rows.length} residências`
+      const naoLoc = rows.filter(r => r.naoLocalizada);
+      const localizadas = rows.length - naoLoc.length;
+      const resumo = (naoLoc.length
+        ? `Das ${rows.length} residências previstas, ${localizadas} foram localizadas in loco (${naoLoc.map(r => r.code).join(', ')}: não localizada${naoLoc.length > 1 ? 's' : ''}). Coordenadas registradas em campo para ${comGps.length} de ${localizadas} residências localizadas`
+        : `Coordenadas registradas em campo para ${comGps.length} de ${rows.length} residências`)
         + (prec.length ? `, com precisão indicada pelo GPS entre ${Math.min(...prec)} e ${Math.max(...prec)} m` : '') + '.'
         + (rows.some(r => r.semGps) ? ' [SEM GPS]: residência visitada sem leitura de coordenadas.' : '')
-        + (rows.some(r => !r.lat && !r.semGps) ? ' [PENDENTE]: residência ainda sem coordenadas.' : '');
+        + (rows.some(r => !r.lat && !r.semGps && !r.naoLocalizada) ? ' [PENDENTE]: residência ainda sem coordenadas.' : '');
       const nota = (text) => P([new TextRun({ text: t(text), italics: true, size: S })], { before: 60, after: 0, align: AlignmentType.CENTER });
       return [
         P('Tabela 1 - Relação das Coordenadas Geográficas das Residências', { keepNext: true, align: AlignmentType.CENTER, before: 120 }),
