@@ -149,12 +149,15 @@
     }
     function tabelaCoordenadas(){
       // Registro | Latitude | Longitude | UTM E | UTM N | Precisão, em 9 pt para caber na largura
-      const w = [3.1, 2.4, 2.4, 2.5, 2.7, 1.9].map(x => Math.round(x * CM));
+      // Sem nenhuma precisão registrada (coordenadas lidas dos relatórios), a coluna sai.
+      const comPrecisao = rows.some(r => r.precisao != null);
+      const w = (comPrecisao ? [3.1, 2.4, 2.4, 2.5, 2.7, 1.9] : [3.4, 2.8, 2.8, 2.8, 3.0]).map(x => Math.round(x * CM));
       const S = 18, falta = { color: 'C2410C', bold: true, size: S };
       const head = new TableRow({ tableHeader: true, children: [
         cell('Registro da Residência', w[0], { bold: true, size: S, fill: 'F2F2F2' }), cell('Latitude', w[1], { bold: true, size: S, fill: 'F2F2F2' }),
         cell('Longitude', w[2], { bold: true, size: S, fill: 'F2F2F2' }), cell('UTM Leste (m)', w[3], { bold: true, size: S, fill: 'F2F2F2' }),
-        cell('UTM Norte (m)', w[4], { bold: true, size: S, fill: 'F2F2F2' }), cell('Precisão GPS (m)', w[5], { bold: true, size: S, fill: 'F2F2F2' })
+        cell('UTM Norte (m)', w[4], { bold: true, size: S, fill: 'F2F2F2' }),
+        ...(comPrecisao ? [cell('Precisão GPS (m)', w[5], { bold: true, size: S, fill: 'F2F2F2' })] : [])
       ] });
       const body = rows.map(r => {
         const vazio = r.semGps ? '[SEM GPS]' : '[PENDENTE]';
@@ -164,7 +167,7 @@
           cell(r.lon || vazio, w[2], r.lon ? { size: S } : falta),
           cell(r.utmE || '-', w[3], { size: S }),
           cell(r.utmN || '-', w[4], { size: S }),
-          cell(r.precisao != null ? '±' + String(r.precisao).replace('.', ',') : '-', w[5], { size: S })
+          ...(comPrecisao ? [cell(r.precisao != null ? '±' + String(r.precisao).replace('.', ',') : '-', w[5], { size: S })] : [])
         ] });
       });
       const comGps = rows.filter(r => r.lat);
