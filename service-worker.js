@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solarminas-relatorios-v27';
+const CACHE_NAME = 'solarminas-relatorios-v28';
 const ASSETS = [
   './', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   // Módulo Inspeção SAS (PEE Copel): tudo local para funcionar em modo avião
@@ -25,6 +25,12 @@ const ASSETS = [
   './inspecao-sas/memorial/mapa-bda.jpg',
   './inspecao-sas/memorial/mapa-ara.jpg',
   './inspecao-sas/memorial/mapa-vri.jpg',
+  './inspecao-sas/memorial/mapa-vfa.jpg',
+  './inspecao-sas/memorial/mapa-sib.jpg',
+  './inspecao-sas/memorial/mapa-can.jpg',
+  './inspecao-sas/memorial/mapa-sdm.jpg',
+  './inspecao-sas/memorial/mapa-bds-1.jpg',
+  './inspecao-sas/memorial/mapa-bds-2.jpg',
   './inspecao-sas/memorial/vista-isometrica.jpg',
   './inspecao-sas/memorial/vista-frontal.jpg',
   './inspecao-sas/memorial/vista-lateral.jpg',

@@ -666,7 +666,7 @@
     const rows = MEMORIAL.coordinateRows(cid, coordsOf(cid));
     const ok = rows.filter(r => r.lat).length;
     const custom = await DB.getPhoto('mapa:' + cid);
-    const mapUrl = custom ? URL.createObjectURL(custom.blob) : (m.mapa ? 'inspecao-sas/' + m.mapa : null);
+    const mapUrl = custom ? URL.createObjectURL(custom.blob) : (m.mapa ? 'inspecao-sas/' + m.mapa : m.mapas ? 'inspecao-sas/' + m.mapas[0].file : null);
     let eng = CFG.defaultTechnician; try { eng = localStorage.getItem(ENGINEER_KEY) || eng; } catch(e){}
     view.innerHTML = `
       <section class="card"><h2>${esc(m.nome || c.nome)}</h2>
@@ -722,9 +722,10 @@
         const cc = CFG.contactCard;
         const skipMap = !!(document.getElementById('map-skip') || {}).checked;
         const mapa = skipMap ? null : custom ? { data: await blobBytes(custom.blob), width: custom.width, height: custom.height, type: 'jpg' } : (m.mapa ? await loadAsset(m.mapa) : null);
+        const mapas = (!skipMap && !custom && m.mapas) ? await Promise.all(m.mapas.map(mp => loadAsset(mp.file))) : null;
         const images = {
           logo: await loadAsset('memorial/logo-vertical.png'),
-          mapa,
+          mapa, mapas,
           vistas: await Promise.all(MEMCFG.vistas.map(v => loadAsset(v.file))),
           card: cc ? await loadAsset(cc.file) : null
         };

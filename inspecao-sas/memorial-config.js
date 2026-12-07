@@ -39,13 +39,16 @@
       'tekuaty':    { nome: 'Aldeia Tekuaty', ilha: 'Ilha da Cotinga' },
       'barra-ara':  { nome: 'Comunidade Barra do Ararapira', ilha: null, mapa: 'memorial/mapa-bda.jpg', legendaMapa: 'Localização da Comunidade Barra do Ararapira, com a indicação dos banheiros e das edificações.' },
       'ararapira':  { nome: 'Comunidade Ararapira', ilha: null, mapa: 'memorial/mapa-ara.jpg', legendaMapa: 'Localização da Comunidade Ararapira, com a indicação dos banheiros e das edificações.' },
-      'vila-fat':   { nome: 'Comunidade Vila Fátima', ilha: null },
+      'vila-fat':   { nome: 'Comunidade Vila Fátima', ilha: null, mapa: 'memorial/mapa-vfa.jpg', legendaMapa: 'Localização da Comunidade Vila Fátima, com a indicação dos banheiros e das edificações.' },
       'abacateiro': { nome: 'Comunidade Abacateiro', ilha: null, mapa: 'memorial/mapa-aba.jpg', legendaMapa: 'Localização da Comunidade Abacateiro, com a indicação dos banheiros e das edificações.' },
       'vila-rita':  { nome: 'Comunidade Vila Rita', ilha: null, mapa: 'memorial/mapa-vri.jpg', legendaMapa: 'Localização da Comunidade Vila Rita, com a indicação dos banheiros e das edificações.' },
-      'sibui':      { nome: 'Comunidade Sibuí', ilha: null },
-      'canudal':    { nome: 'Comunidade Canudal', ilha: null },
-      'barbados':   { nome: 'Comunidade Barbados', ilha: null },
-      'saco-morro': { nome: 'Comunidade Saco do Morro', ilha: null }
+      'sibui':      { nome: 'Comunidade Sibuí', ilha: null, mapa: 'memorial/mapa-sib.jpg', legendaMapa: 'Localização da Comunidade Sibuí, com a indicação dos banheiros e das edificações.' },
+      'canudal':    { nome: 'Comunidade Canudal', ilha: null, mapa: 'memorial/mapa-can.jpg', legendaMapa: 'Localização da Comunidade Canudal, com a indicação dos banheiros e das edificações.' },
+      'barbados':   { nome: 'Comunidade Barbados', ilha: null, mapas: [
+        { file: 'memorial/mapa-bds-1.jpg', legenda: 'Localização da Comunidade Barbados (parte 1), com a indicação dos banheiros e das edificações.' },
+        { file: 'memorial/mapa-bds-2.jpg', legenda: 'Localização da Comunidade Barbados (parte 2), com a indicação dos banheiros e das edificações.' }
+      ] },
+      'saco-morro': { nome: 'Comunidade Saco do Morro', ilha: null, mapa: 'memorial/mapa-sdm.jpg', legendaMapa: 'Localização da Comunidade Saco do Morro, com a indicação dos banheiros e das edificações.' }
     },
 
     // Imagens fixas do Projeto de Referência (iguais para todas as comunidades)

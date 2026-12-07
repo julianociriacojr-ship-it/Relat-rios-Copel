@@ -215,7 +215,12 @@
           body.push(label('Local de Implantação:', v.LOCAL));
         } else if (item === 'TABELA_DISTRIBUICAO') body.push(...tabelaDistribuicao());
         else if (item === 'TABELA_COORDENADAS') body.push(...tabelaCoordenadas());
-        else if (item === 'FIGURA_MAPA') body.push(...figure(images.mapa, v.m.legendaMapa || `Localização da ${v.COMUNIDADE}.`, `imagem aérea com a localização da ${v.COMUNIDADE}`, { w: 15 * PX_PER_CM, h: 17.5 * PX_PER_CM }));
+        else if (item === 'FIGURA_MAPA'){
+          const caixa = { w: 15 * PX_PER_CM, h: 17.5 * PX_PER_CM };
+          if (v.m.mapas && !images.mapa)            // comunidade com mais de uma imagem aérea
+            v.m.mapas.forEach((mp, k) => body.push(...figure((images.mapas || [])[k], mp.legenda, `imagem aérea ${k + 1} da ${v.COMUNIDADE}`, caixa)));
+          else body.push(...figure(images.mapa, v.m.legendaMapa || `Localização da ${v.COMUNIDADE}.`, `imagem aérea com a localização da ${v.COMUNIDADE}`, caixa));
+        }
         else if (item === 'FIGURAS_VISTAS'){
           MEM.vistas.forEach((vista, k) => body.push(...figure((images.vistas || [])[k], vista.legenda, vista.legenda.replace(/\.$/, '').toLowerCase(), { w: 15 * PX_PER_CM, h: 8.5 * PX_PER_CM })));
         } else if (item && item.bullets){
